@@ -400,6 +400,38 @@ Order tracking
 Multiple product images
 Improved UI animations
 Advanced product sorting
+
+## 📸 Screenshots
+
+### Products
+
+![Products Page](./screenshots/products.png)
+
+### Product Details
+
+![Product Details](./screenshots/productDetails.png)
+
+### Cart
+
+![Cart](./screenshots/cart.png)
+
+### Checkout
+
+![Checkout](./screenshots/checkout.png)
+
+### Orders
+![Orders](./screenshots/orders.png)
+
+### Admin Category Management
+
+![Admin Dashboard](./screenshots/AdminCategories.png)
+
+### Admin Product Management
+
+![Admin Products](./screenshots/AdminProducts.png)
+
+
+
 ## 👨‍💻 Author
 
 Anjali Jain
@@ -411,3 +443,5 @@ MERN Stack Developer
 If you found this project useful, feel free to explore the repository and provide feedback.
 
 QKart - MERN Stack E-Commerce Application
+
+

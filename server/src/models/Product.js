@@ -20,9 +20,9 @@ const productSchema = new mongoose.Schema(
     },
 
     category: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Category",
-    required: true
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
     },
 
     brand: {
@@ -64,7 +64,7 @@ const productSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 module.exports = mongoose.model("Product", productSchema);

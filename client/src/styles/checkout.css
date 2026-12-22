@@ -1,57 +1,57 @@
 .checkout-page {
-    max-width: 1000px;
+  max-width: 1000px;
 
-    margin: auto;
+  margin: auto;
 
-    padding: 35px 20px;
+  padding: 35px 20px;
 }
 
 .checkout-card {
-    background: white;
+  background: white;
 
-    padding: 25px;
+  padding: 25px;
 
-    border-radius: 12px;
+  border-radius: 12px;
 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
 
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 .checkout-card h2 {
-    margin-bottom: 15px;
+  margin-bottom: 15px;
 }
 
 .checkout-address {
-    border: 2px solid #2563eb;
+  border: 2px solid #2563eb;
 
-    padding: 18px;
+  padding: 18px;
 
-    border-radius: 10px;
+  border-radius: 10px;
 
-    background: #eff6ff;
+  background: #eff6ff;
 }
 
 .checkout-button {
-    width: 100%;
+  width: 100%;
 
-    padding: 14px;
+  padding: 14px;
 
-    border: none;
+  border: none;
 
-    border-radius: 8px;
+  border-radius: 8px;
 
-    background: #2563eb;
+  background: #2563eb;
 
-    color: white;
+  color: white;
 
-    font-size: 16px;
+  font-size: 16px;
 
-    font-weight: 600;
+  font-weight: 600;
 
-    margin-top: 20px;
+  margin-top: 20px;
 }
 
 .checkout-button:hover {
-    background: #1d4ed8;
+  background: #1d4ed8;
 }

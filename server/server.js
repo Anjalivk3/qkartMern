@@ -10,7 +10,6 @@ const cartRoutes = require("./src/routes/cartRoutes");
 const addressRoutes = require("./src/routes/addressRoutes");
 const orderRoutes = require("./src/routes/orderRoutes");
 
-
 const app = express();
 
 app.use(cors());
@@ -42,20 +41,18 @@ app.use("/api/orders", orderRoutes);
 //     message: "Welcome QkartMern Backend Server is Runnig Now"})
 // });
 
-
 // Starting the server
 
 const startServer = async () => {
-    try {
-        await connectDB();
-        const PORT = process.env.PORT || 5000;
-        app.listen(PORT, "0.0.0.0", () => {
-            console.log(`Server running on ${PORT}`);
-        });
-    } catch (error) {
-        console.error("Unable to start server");
-    }
+  try {
+    await connectDB();
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Unable to start server");
+  }
 };
 
 startServer();
-

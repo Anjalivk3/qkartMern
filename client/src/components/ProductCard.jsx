@@ -1,7 +1,9 @@
+import { useSnackbar } from "notistack";
 import { Link, useNavigate } from "react-router-dom";
 import { addToCart } from "../services/cartService";
 
 function ProductCard({ product }) {
+    const { enqueueSnackbar } = useSnackbar();
 
     const navigate = useNavigate();
 
@@ -11,7 +13,7 @@ function ProductCard({ product }) {
 
         // User login nahi hai
         if (!token) {
-            alert("Please login to add products to cart");
+            enqueueSnackbar("Please login to add products to cart", { variant: "warning" });
             navigate("/login");
             return;
         }
@@ -20,7 +22,7 @@ function ProductCard({ product }) {
 
             await addToCart(product._id, 1);
 
-            alert("Product added to cart");
+            enqueueSnackbar("Product added to cart", { variant: "success" });
 
         } catch (error) {
 
@@ -33,10 +35,10 @@ function ProductCard({ product }) {
                 return;
             }
 
-            alert(
+            enqueueSnackbar(
                 error.response?.data?.message ||
                 "Failed to add product"
-            );
+            , { variant: "error" });
         }
     };
 

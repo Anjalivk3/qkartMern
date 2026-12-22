@@ -1,39 +1,40 @@
 const mongoose = require("mongoose");
 
-const userSchema = new mongoose.Schema({
-    name:{
-      type:String,
-      required:true,
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
       maxlength: 10,
-      trim: true
+      trim: true,
     },
-    email:{ 
+    email: {
       type: String,
       required: true,
       unique: true,
-      lowercase:true,
-      trim: true
+      lowercase: true,
+      trim: true,
     },
-    password:{
+    password: {
       type: String,
       required: true,
-      minlength: 6
+      minlength: 6,
     },
-    role:{
+    role: {
       type: String,
       enum: ["user", "admin"],
-      default:"user"
+      default: "user",
     },
-    phone:{
-      type:String,
-      trim:true,
+    phone: {
+      type: String,
+      trim: true,
     },
-    isVerified:{
+    isVerified: {
       type: Boolean,
-      default: false
-    }
-},
-{timestamps:true}
+      default: false,
+    },
+  },
+  { timestamps: true },
 );
 
 const userModel = mongoose.model("User", userSchema);

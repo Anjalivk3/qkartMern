@@ -1,291 +1,166 @@
+import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
 
 import AdminNavbar from "../../components/Navbar/AdminNavbar";
 
 import {
-    getCategories,
-    createCategory,
-    updateCategory,
-    deleteCategory
+  getCategories,
+  createCategory,
+  updateCategory,
+  deleteCategory,
 } from "../../services/categoryService";
 
-
 function AdminCategories() {
+  const { enqueueSnackbar } = useSnackbar();
 
-    const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState([]);
 
-    const [name, setName] = useState("");
+  const [name, setName] = useState("");
 
-    const [description, setDescription] = useState("");
+  const [description, setDescription] = useState("");
 
-    const [editingId, setEditingId] = useState(null);
+  const [editingId, setEditingId] = useState(null);
 
+  const fetchCategories = async () => {
+    try {
+      const data = await getCategories();
 
-    const fetchCategories = async () => {
+      setCategories(data.categories || data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-        try {
+  useEffect(() => {
+    fetchCategories();
+  }, []);
 
-            const data = await getCategories();
+  const resetForm = () => {
+    setName("");
 
-            setCategories(
-                data.categories || data
-            );
+    setDescription("");
 
-        } catch (error) {
+    setEditingId(null);
+  };
 
-            console.log(error);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        }
+    try {
+      const data = {
+        name,
+        description,
+      };
 
-    };
+      if (editingId) {
+        await updateCategory(editingId, data);
 
+        enqueueSnackbar("Category updated successfully", {
+          variant: "success",
+        });
+      } else {
+        await createCategory(data);
 
-    useEffect(() => {
+        enqueueSnackbar("Category created successfully", {
+          variant: "success",
+        });
+      }
 
-        fetchCategories();
+      resetForm();
 
-    }, []);
+      fetchCategories();
+    } catch (error) {
+      enqueueSnackbar(error.response?.data?.message || "Something went wrong", {
+        variant: "error",
+      });
+    }
+  };
 
+  const handleEdit = (category) => {
+    setEditingId(category._id);
 
-    const resetForm = () => {
+    setName(category.name);
 
-        setName("");
+    setDescription(category.description || "");
+  };
 
-        setDescription("");
+  const handleDelete = async (id) => {
+    const confirmed = window.confirm("Delete this category?");
 
-        setEditingId(null);
+    if (!confirmed) return;
 
-    };
+    try {
+      await deleteCategory(id);
 
+      enqueueSnackbar("Category deleted", { variant: "success" });
 
-    const handleSubmit = async (e) => {
+      fetchCategories();
+    } catch (error) {
+      enqueueSnackbar(
+        error.response?.data?.message || "Failed to delete category",
+        { variant: "error" },
+      );
+    }
+  };
 
-        e.preventDefault();
+  return (
+    <div>
+      <AdminNavbar />
 
-        try {
+      <div className="admin-container">
+        <h1>Category Management</h1>
 
-            const data = {
-                name,
-                description
-            };
-
-
-            if (editingId) {
-
-                await updateCategory(
-                    editingId,
-                    data
-                );
-
-                alert(
-                    "Category updated successfully"
-                );
-
-            } else {
-
-                await createCategory(data);
-
-                alert(
-                    "Category created successfully"
-                );
-
-            }
-
-
-            resetForm();
-
-            fetchCategories();
-
-        } catch (error) {
-
-            alert(
-                error.response?.data?.message ||
-                "Something went wrong"
-            );
-
-        }
-
-    };
-
-
-    const handleEdit = (category) => {
-
-        setEditingId(category._id);
-
-        setName(category.name);
-
-        setDescription(
-            category.description || ""
-        );
-
-    };
-
-
-    const handleDelete = async (id) => {
-
-        const confirmed = window.confirm(
-            "Delete this category?"
-        );
-
-        if (!confirmed) return;
-
-
-        try {
-
-            await deleteCategory(id);
-
-            alert("Category deleted");
-
-            fetchCategories();
-
-        } catch (error) {
-
-            alert(
-                error.response?.data?.message ||
-                "Failed to delete category"
-            );
-
-        }
-
-    };
-
-
-    return (
-
-        <div>
-
-            <AdminNavbar />
-
-
-            <div className="admin-container">
-
-                <h1>
-                    Category Management
-                </h1>
-
-
-                <form
-                    className="admin-form"
-                    onSubmit={handleSubmit}
-                >
-
-                    <h2>
-                        {editingId
-                            ? "Edit Category"
-                            : "Add Category"
-                        }
-                    </h2>
-
-
-                    <input
-                        placeholder="Category name"
-                        value={name}
-                        onChange={(e) =>
-                            setName(e.target.value)
-                        }
-                        required
-                    />
-
-
-                    <textarea
-                        placeholder="Description"
-                        value={description}
-                        onChange={(e) =>
-                            setDescription(
-                                e.target.value
-                            )
-                        }
-                    />
-
-
-                    <button type="submit">
-
-                        {editingId
-                            ? "Update Category"
-                            : "Add Category"
-                        }
-
-                    </button>
-
-
-                    {editingId && (
-
-                        <button
-                            type="button"
-                            onClick={resetForm}
-                        >
-                            Cancel
-                        </button>
-
-                    )}
-
-                </form>
-
-
-                <h2>
-                    Categories
-                </h2>
-
-
-                <div className="category-list">
-
-                    {categories.map((category) => (
-
-                        <div
-                            className="category-item"
-                            key={category._id}
-                        >
-
-                            <div>
-
-                                <h3>
-                                    {category.name}
-                                </h3>
-
-                                <p>
-                                    {category.description}
-                                </p>
-
-                            </div>
-
-
-                            <div>
-
-                                <button
-                                    onClick={() =>
-                                        handleEdit(
-                                            category
-                                        )
-                                    }
-                                >
-                                    Edit
-                                </button>
-
-
-                                <button
-                                    onClick={() =>
-                                        handleDelete(
-                                            category._id
-                                        )
-                                    }
-                                >
-                                    Delete
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    ))}
-
-                </div>
-
+        <form className="admin-form" onSubmit={handleSubmit}>
+          <h2>{editingId ? "Edit Category" : "Add Category"}</h2>
+
+          <input
+            placeholder="Category name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+
+          <textarea
+            placeholder="Description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+
+          <button type="submit">
+            {editingId ? "Update Category" : "Add Category"}
+          </button>
+
+          {editingId && (
+            <button type="button" onClick={resetForm}>
+              Cancel
+            </button>
+          )}
+        </form>
+
+        <h2>Categories</h2>
+
+        <div className="category-list">
+          {categories.map((category) => (
+            <div className="category-item" key={category._id}>
+              <div>
+                <h3>{category.name}</h3>
+
+                <p>{category.description}</p>
+              </div>
+
+              <div>
+                <button onClick={() => handleEdit(category)}>Edit</button>
+
+                <button onClick={() => handleDelete(category._id)}>
+                  Delete
+                </button>
+              </div>
             </div>
-
+          ))}
         </div>
-
-    );
-
+      </div>
+    </div>
+  );
 }
 
 export default AdminCategories;

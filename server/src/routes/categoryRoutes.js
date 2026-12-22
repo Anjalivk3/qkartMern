@@ -3,17 +3,15 @@ const express = require("express");
 const router = express.Router();
 
 const {
-    createCategory,
-    getAllCategories,
-    getCategoryById,
-    updateCategory,
-    deleteCategory
+  createCategory,
+  getAllCategories,
+  getCategoryById,
+  updateCategory,
+  deleteCategory,
 } = require("../controllers/categoryController");
-
 
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
-
 
 // Public Routes
 router.get("/", getAllCategories);
